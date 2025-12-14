@@ -2,6 +2,6 @@ const express = require('express');
 const { infoController } = require('../../controller');
 const router = express.Router();
 
-router.get('/', infoController.info);
+router.get('/info', infoController.info);
 
 module.exports = router;
