@@ -1,4 +1,4 @@
 module.exports = {
-  serverConfig: require('./server-config'),
-  loggerConfig: require('./logger-config'),
+  ServerConfig: require('./server-config'),
+  LoggerConfig: require('./logger-config'),
 };

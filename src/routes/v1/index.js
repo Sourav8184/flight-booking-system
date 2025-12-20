@@ -1,7 +1,9 @@
 const express = require('express');
-const { infoController } = require('../../controller');
+const { InfoController } = require('../../controller');
+const AirplaneRouter = require('./airplane-routes');
 const router = express.Router();
 
-router.get('/info', infoController.info);
+router.use('/airplanes', AirplaneRouter);
+router.get('/info', InfoController.info);
 
 module.exports = router;
