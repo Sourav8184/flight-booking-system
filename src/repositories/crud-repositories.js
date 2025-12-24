@@ -36,6 +36,9 @@ class CrudRepository {
     const response = await this.model.destroy({
       where: { id },
     });
+    if (!response) {
+      throw new AppError('Data not found from the given id', StatusCodes.NOT_FOUND);
+    }
     return response;
   }
 }

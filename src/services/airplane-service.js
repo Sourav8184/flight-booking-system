@@ -35,9 +35,24 @@ async function getAirplane(id) {
     return airplane;
   } catch (error) {
     if (error.statusCode == StatusCodes.NOT_FOUND) {
-      throw new AppError('The airplane you requested is not found', StatusCodes.NOT_FOUND);
+      throw new AppError('The airplane you requested to get is not found', StatusCodes.NOT_FOUND);
     }
     throw new AppError('Cannot fetch data of the airplane', StatusCodes.BAD_REQUEST);
+  }
+}
+
+async function deleteAirplane(id) {
+  try {
+    const response = await airplaneRepository.delete(id);
+    return response;
+  } catch (error) {
+    if (error.statusCode == StatusCodes.NOT_FOUND) {
+      throw new AppError(
+        'The airplane you requested to delete is not found',
+        StatusCodes.NOT_FOUND,
+      );
+    }
+    throw new AppError('Cannot delete the airplane', StatusCodes.BAD_REQUEST);
   }
 }
 
@@ -45,4 +60,5 @@ module.exports = {
   createAirplane,
   getAirplanes,
   getAirplane,
+  deleteAirplane,
 };
