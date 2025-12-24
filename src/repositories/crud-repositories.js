@@ -29,6 +29,9 @@ class CrudRepository {
     const response = await this.model.update(data, {
       where: { id },
     });
+    if (!response[0]) {
+      throw new AppError('Data not found from the given id', StatusCodes.NOT_FOUND);
+    }
     return response;
   }
 

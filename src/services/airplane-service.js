@@ -56,9 +56,25 @@ async function deleteAirplane(id) {
   }
 }
 
+async function updateAirplane(id, data) {
+  try {
+    const response = await airplaneRepository.update(id, data);
+    return response;
+  } catch (error) {
+    if (error.statusCode == StatusCodes.NOT_FOUND) {
+      throw new AppError(
+        'The airplane you requested to update is not found',
+        StatusCodes.NOT_FOUND,
+      );
+    }
+    throw new AppError('Cannot update the airplane', StatusCodes.BAD_REQUEST);
+  }
+}
+
 module.exports = {
   createAirplane,
   getAirplanes,
   getAirplane,
   deleteAirplane,
+  updateAirplane,
 };
