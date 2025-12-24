@@ -11,43 +11,27 @@ class CrudRepository {
   }
 
   async get(id) {
-    try {
-      return await this.model.findByPk(id);
-    } catch (error) {
-      LoggerConfig.error(`Error in CrudRepository : get`);
-      throw error;
-    }
+    const response = await this.model.findByPk(id);
+    return response;
   }
 
   async getAll() {
-    try {
-      return await this.model.findAll();
-    } catch (error) {
-      LoggerConfig.error(`Error in CrudRepository : getAll`);
-      throw error;
-    }
+    const response = await this.model.findAll();
+    return response;
   }
 
   async update(id, data) {
-    try {
-      return await this.model.update(data, {
-        where: { id },
-      });
-    } catch (error) {
-      LoggerConfig.error(`Error in CrudRepository : update`);
-      throw error;
-    }
+    const response = await this.model.update(data, {
+      where: { id },
+    });
+    return response;
   }
 
   async delete(id) {
-    try {
-      return await this.model.destroy({
-        where: { id },
-      });
-    } catch (error) {
-      LoggerConfig.error(`Error in CrudRepository : delete`);
-      throw error;
-    }
+    const response = await this.model.destroy({
+      where: { id },
+    });
+    return response;
   }
 }
 
