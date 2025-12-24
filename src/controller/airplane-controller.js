@@ -20,6 +20,10 @@ const createAirplane = async (req, res) => {
   }
 };
 
+/**
+ * POST : /airplanes
+ * req.body : {}
+ */
 const getAirplanes = async (req, res) => {
   try {
     const airplanes = await AirplaneService.getAirplanes();
@@ -31,7 +35,23 @@ const getAirplanes = async (req, res) => {
   }
 };
 
+/**
+ * POST : /airplanes/:id
+ * req.body : {}
+ */
+const getAirplane = async (req, res) => {
+  try {
+    const airplane = await AirplaneService.getAirplane(req.params.id);
+    SuccessResponse.data = airplane;
+    return res.status(StatusCodes.OK).json(SuccessResponse);
+  } catch (error) {
+    ErrorResponse.error = error;
+    return res.status(error.statusCode).json(ErrorResponse);
+  }
+};
+
 module.exports = {
   createAirplane,
   getAirplanes,
+  getAirplane,
 };

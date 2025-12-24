@@ -1,4 +1,6 @@
+const { StatusCodes } = require('http-status-codes');
 const { LoggerConfig } = require('../config');
+const AppError = require('../utils/errors/app-error');
 
 class CrudRepository {
   constructor(model) {
@@ -12,6 +14,9 @@ class CrudRepository {
 
   async get(id) {
     const response = await this.model.findByPk(id);
+    if (!response) {
+      throw new AppError('Data not found from the given id', StatusCodes.NOT_FOUND);
+    }
     return response;
   }
 
