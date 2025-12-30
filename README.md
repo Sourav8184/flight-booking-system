@@ -1,6 +1,6 @@
-# 📦 CommonJS & npx – Complete Guide
+# 🚀 Backend Engineering Project
 
-This README explains the **CommonJS module system** used in Node.js and the **npx command-line tool**, with **working code examples** and a **real-world analogy**.
+👉 While building this **backend project**, I am learning and understanding **core backend** engineering **concepts** through **hands-on implementation**.
 
 ---
 
