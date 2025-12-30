@@ -1,5 +1,4 @@
 const { StatusCodes } = require('http-status-codes');
-const { LoggerConfig } = require('../config');
 const AppError = require('../utils/errors/app-error');
 
 class CrudRepository {
