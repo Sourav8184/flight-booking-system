@@ -7,5 +7,6 @@ router.post('/', CityMiddlewares.validateCreateRequest, CityController.createCit
 router.get('/', CityController.getCities);
 router.get('/:id', CityController.getCity);
 router.delete('/:id', CityController.deleteCity);
+router.patch('/:id', CityController.updateCity);
 
 module.exports = router;

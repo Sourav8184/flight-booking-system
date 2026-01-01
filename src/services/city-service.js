@@ -57,9 +57,22 @@ async function deleteCity(id) {
   }
 }
 
+async function updateCity(id, data) {
+  try {
+    const city = await cityRepository.update(id, data);
+    return city;
+  } catch (error) {
+    if (error.statusCode == StatusCodes.NOT_FOUND) {
+      throw new AppError('The city you requested to update is not found', StatusCodes.NOT_FOUND);
+    }
+    throw new AppError('Cannot update the city', StatusCodes.BAD_REQUEST);
+  }
+}
+
 module.exports = {
   createCity,
   getAllCities,
   getCity,
   deleteCity,
+  updateCity,
 };
