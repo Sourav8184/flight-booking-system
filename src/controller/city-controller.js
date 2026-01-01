@@ -49,8 +49,24 @@ const getCity = async (req, res) => {
   }
 };
 
+/**
+ * DELETE : /cities/:id
+ * req.body : {}
+ */
+const deleteCity = async (req, res) => {
+  try {
+    const city = await CityService.deleteCity(req.params.id);
+    SuccessResponse.data = city;
+    return res.status(StatusCodes.OK).json(SuccessResponse);
+  } catch (error) {
+    ErrorResponse.error = error;
+    return res.status(error.statusCode).json(ErrorResponse);
+  }
+};
+
 module.exports = {
   createCity,
   getCities,
   getCity,
+  deleteCity,
 };
