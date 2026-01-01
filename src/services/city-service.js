@@ -24,6 +24,16 @@ async function createCity(data) {
   }
 }
 
+async function getAllCities() {
+  try {
+    const city = await cityRepository.getAll();
+    return city;
+  } catch (error) {
+    throw new AppError('Cannot fetch data of all the cities', StatusCodes.BAD_REQUEST);
+  }
+}
+
 module.exports = {
   createCity,
+  getAllCities,
 };
