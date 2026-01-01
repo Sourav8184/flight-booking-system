@@ -34,7 +34,23 @@ const getCities = async (req, res) => {
   }
 };
 
+/**
+ * GET : /cities
+ * req.body : {}
+ */
+const getCity = async (req, res) => {
+  try {
+    const city = await CityService.getCity(req.params.id);
+    SuccessResponse.data = city;
+    return res.status(StatusCodes.OK).json(SuccessResponse);
+  } catch (error) {
+    ErrorResponse.error = error;
+    return res.status(error.statusCode).json(ErrorResponse);
+  }
+};
+
 module.exports = {
   createCity,
   getCities,
+  getCity,
 };

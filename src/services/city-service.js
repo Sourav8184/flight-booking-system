@@ -33,7 +33,20 @@ async function getAllCities() {
   }
 }
 
+async function getCity(id) {
+  try {
+    const city = await cityRepository.get(id);
+    return city;
+  } catch (error) {
+    if (error.statusCode == StatusCodes.NOT_FOUND) {
+      throw new AppError('The city you requested to get is not found', StatusCodes.NOT_FOUND);
+    }
+    throw new AppError('Cannot fetch data of the city', StatusCodes.BAD_REQUEST);
+  }
+}
+
 module.exports = {
   createCity,
   getAllCities,
+  getCity,
 };
