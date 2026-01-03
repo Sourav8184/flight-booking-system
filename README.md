@@ -559,32 +559,10 @@ module.exports = {
 
 ### Sequelize CLI Commands Reference
 
-```js
+Quick reference for using the **Sequelize Command Line Interface (CLI)** to manage migrations, models, seeders, and databases in a Sequelize v6 project.
 
-| Category           | Command                                      | Description                                         |
-| ------------------ | -------------------------------------------- | --------------------------------------------------- |
-| **Migrations**     | `sequelize db:migrate`                       | Run all pending migrations                          |
-|                    | `sequelize db:migrate:schema:timestamps:add` | Add timestamps to the SequelizeMeta migration table |
-|                    | `sequelize db:migrate:status`                | Show the status of all migrations (up/down)         |
-|                    | `sequelize db:migrate:undo`                  | Revert the most recent migration                    |
-|                    | `sequelize db:migrate:undo:all`              | Revert all executed migrations                      |
-| **Seeders**        | `sequelize db:seed`                          | Run a specific seeder                               |
-|                    | `sequelize db:seed:all`                      | Run all seeders                                     |
-|                    | `sequelize db:seed:undo`                     | Undo the most recent seeder                         |
-|                    | `sequelize db:seed:undo:all`                 | Undo all seeders                                    |
-| **Database**       | `sequelize db:create`                        | Create the database defined in config               |
-|                    | `sequelize db:drop`                          | Drop the database defined in config                 |
-| **Initialization** | `sequelize init`                             | Initialize Sequelize project structure              |
-|                    | `sequelize init:config`                      | Initialize configuration files                      |
-|                    | `sequelize init:migrations`                  | Initialize migrations folder                        |
-|                    | `sequelize init:models`                      | Initialize models folder                            |
-|                    | `sequelize init:seeders`                     | Initialize seeders folder                           |
-| **Generators**     | `sequelize migration:generate`               | Generate a new migration file                       |
-|                    | `sequelize model:generate`                   | Generate a model and its migration                  |
-|                    | `sequelize seed:generate`                    | Generate a new seed file                            |
-
-
-```
+📘 **Package Reference**  
+https://www.npmjs.com/package/sequelize-cli
 
 ## What Exactly Happens When You Run It
 
@@ -817,3 +795,19 @@ module.exports = {
   },
 };
 ```
+
+## ➕ Add Constraint to a Table (Sequelize v6)
+
+This document explains how to add \*\*database-level constraints\*\* to an existing table using Sequelize’s `queryInterface.addConstraint()` method.
+
+📘 **Reference**  
+https://sequelize.org/api/v6/class/src/dialects/abstract/query-interface.js~queryinterface#instance-method-addConstraint
+
+## 🔍 Searching All Foreign Keys to a Table or Column in MySQL
+
+When working with relational data in MySQL, you may want to **find all foreign key constraints** that reference a specific **table** or even a specific **column** in the database. This is especially useful when planning to **drop a table**, **rename a column**, or **ensure safe migrations**.
+
+📘 **Reference**  
+https://www.skytowner.com/explore/searching_all_foreign_keys_to_a_table_or_column_in_mysql
+
+#### ALL WORK DONE ABOVE IS DATABASE-LEVEL
