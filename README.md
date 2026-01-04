@@ -810,6 +810,10 @@ When working with relational data in MySQL, you may want to **find all foreign k
 📘 **Reference**  
 https://www.skytowner.com/explore/searching_all_foreign_keys_to_a_table_or_column_in_mysql
 
+```js
+select * from INFORMATION_SCHEMA.KEY_COLUMN_USAGE where TABLE_NAME='Table_Name';
+```
+
 #### ALL WORK DONE ABOVE IS DATABASE-LEVEL
 
 ## 🧩 Sequelize Association Helper Methods (Foreign Key Auto-Assignment)
