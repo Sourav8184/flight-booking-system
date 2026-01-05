@@ -16,11 +16,13 @@ module.exports = (sequelize, DataTypes) => {
       });
       this.belongsTo(models.Airport, {
         foreignKey: 'departureAirportId',
+        targetKey: 'code',
         onDelete: 'CASCADE',
         onUpdate: 'CASCADE',
       });
       this.belongsTo(models.Airport, {
         foreignKey: 'arrivalAirportId',
+        targetKey: 'code',
         onDelete: 'CASCADE',
         onUpdate: 'CASCADE',
       });

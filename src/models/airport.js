@@ -16,13 +16,11 @@ module.exports = (sequelize, DataTypes) => {
       });
       this.hasMany(models.Flights, {
         foreignKey: 'departureAirportId',
-        onDelete: 'CASCADE',
-        onUpdate: 'CASCADE',
+        sourceKey: 'code',
       });
       this.hasMany(models.Flights, {
         foreignKey: 'arrivalAirportId',
-        onDelete: 'CASCADE',
-        onUpdate: 'CASCADE',
+        sourceKey: 'code',
       });
     }
   }

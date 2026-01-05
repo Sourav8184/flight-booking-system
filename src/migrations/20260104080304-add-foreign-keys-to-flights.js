@@ -16,7 +16,7 @@ module.exports = {
       onDelete: 'CASCADE',
     });
 
-    // Add foreign key for departureAirportId
+    // Add foreign key for departureAirportId to Airports.code
     await queryInterface.addConstraint('Flights', {
       fields: ['departureAirportId'],
       type: 'foreign key',
@@ -29,7 +29,7 @@ module.exports = {
       onDelete: 'CASCADE',
     });
 
-    // Add foreign key for arrivalAirportId
+    // Add foreign key for arrivalAirportId to Airports.code
     await queryInterface.addConstraint('Flights', {
       fields: ['arrivalAirportId'],
       type: 'foreign key',

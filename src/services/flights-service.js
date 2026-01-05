@@ -1,0 +1,78 @@
+const { FlightsRepository } = require('../repositories');
+const AppError = require('../utils/errors/app-error');
+const { StatusCodes } = require('http-status-codes');
+
+const flightsRepository = new FlightsRepository();
+
+async function createFlight(data) {
+  try {
+    const flight = await flightsRepository.create(data);
+    return flight;
+  } catch (error) {
+    if (
+      error.name == 'SequelizeUniqueConstraintError' ||
+      error.name == 'SequelizeValidationError' ||
+      error.name == 'SequelizeForeignKeyConstraintError'
+    ) {
+      let explanation = [];
+      error.errors.forEach((err) => {
+        explanation.push(err.message);
+      });
+      throw new AppError(explanation, StatusCodes.BAD_REQUEST);
+    }
+    throw new AppError('Cannot create a new flight object', StatusCodes.BAD_REQUEST);
+  }
+}
+
+async function getFlights() {
+  try {
+    const flight = await flightsRepository.getAll();
+    return flight;
+  } catch (error) {
+    throw new AppError('Cannot fetch data of all the flights', StatusCodes.BAD_REQUEST);
+  }
+}
+
+async function getFlight(id) {
+  try {
+    const flight = await flightsRepository.get(id);
+    return flight;
+  } catch (error) {
+    if (error.statusCode == StatusCodes.NOT_FOUND) {
+      throw new AppError('The flight you requested to get is not found', StatusCodes.NOT_FOUND);
+    }
+    throw new AppError('Cannot fetch data of the flight', StatusCodes.BAD_REQUEST);
+  }
+}
+
+async function deleteFlight(id) {
+  try {
+    const response = await flightsRepository.delete(id);
+    return response;
+  } catch (error) {
+    if (error.statusCode == StatusCodes.NOT_FOUND) {
+      throw new AppError('The flight you requested to delete is not found', StatusCodes.NOT_FOUND);
+    }
+    throw new AppError('Cannot delete the flight', StatusCodes.BAD_REQUEST);
+  }
+}
+
+async function updateFlight(id, data) {
+  try {
+    const response = await flightsRepository.update(id, data);
+    return response;
+  } catch (error) {
+    if (error.statusCode == StatusCodes.NOT_FOUND) {
+      throw new AppError('The flight you requested to update is not found', StatusCodes.NOT_FOUND);
+    }
+    throw new AppError('Cannot update the flight', StatusCodes.BAD_REQUEST);
+  }
+}
+
+module.exports = {
+  createFlight,
+  getFlights,
+  getFlight,
+  deleteFlight,
+  updateFlight,
+};
