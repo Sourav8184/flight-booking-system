@@ -2,6 +2,7 @@ const { FlightsRepository } = require('../repositories');
 const AppError = require('../utils/errors/app-error');
 const { StatusCodes } = require('http-status-codes');
 const { validateFlightTimes } = require('../utils/helper/flight-time-validator');
+const { buildFlightFilter } = require('../utils/helper/flight-filters');
 
 const flightsRepository = new FlightsRepository();
 
@@ -30,9 +31,10 @@ async function createFlight(data) {
   }
 }
 
-async function getFlights() {
+async function getFlights(query) {
+  const customFilter = buildFlightFilter(query);
   try {
-    const flight = await flightsRepository.getAll();
+    const flight = await flightsRepository.getAllFlights(customFilter);
     return flight;
   } catch (error) {
     throw new AppError('Cannot fetch data of all the flights', StatusCodes.BAD_REQUEST);

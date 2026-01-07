@@ -33,7 +33,7 @@ const createFlight = async (req, res) => {
  */
 const getFlights = async (req, res) => {
   try {
-    const flights = await FlightsService.getFlights();
+    const flights = await FlightsService.getFlights(req.query);
     SuccessResponse.data = flights;
     return res.status(StatusCodes.OK).json(SuccessResponse);
   } catch (error) {
