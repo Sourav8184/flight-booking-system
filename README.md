@@ -1180,3 +1180,216 @@ Airports.cityId: 1 → 2
 
 - CASCADE means: “If the parent dies, the children die automatically.”
 - Use it intentionally, not by default.
+
+### 📘 Express req Object – Quick Reference
+
+- ✅ Top 10 req Properties (Must Know)
+
+### 📌 `req.query`
+
+#### Query Parameters from the URL
+
+Query parameters are used to send optional data in the URL, typically after a `?`.
+
+---
+
+🔹 Example Request
+
+```http
+GET /api/v1/flights?trips=BOM-DEL
+```
+
+🔹 Value in Code
+
+```js
+req.query;
+// { trips: 'BOM-DEL' }
+```
+
+📌 Common Use Cases
+
+Filtering
+
+- Example: ?status=active
+
+Pagination
+
+- Example: ?page=1&limit=10
+
+Sorting
+
+- Example: ?sort=price&order=asc
+
+📝 Notes
+
+- Query parameters are always received as strings
+- They are optional and do not affect the route path
+- Best suited for read-only operations (GET requests)
+
+## 2️⃣ `req.params`
+
+### Route Parameters
+
+Route parameters are variables defined directly in the URL path.
+
+---
+
+### 🔹 Route
+
+```http
+GET /flights/:id
+```
+
+🔹 Value
+
+```js
+req.params;
+// { id: '123' }
+```
+
+📌 Used for
+
+- IDs
+- Resource identification
+
+## 3️⃣ `req.body`
+
+### Request Payload (POST / PUT / PATCH)
+
+The request body contains data sent by the client to the server.
+
+---
+
+### 🔹 Example Request
+
+```http
+POST /flights
+```
+
+```json
+{
+  "flightNumber": "AI104"
+}
+```
+
+🔹 Value
+
+```js
+req.body;
+// { flightNumber: 'AI104' }
+```
+
+📌 Used for
+
+- Creating resources
+- Updating resources
+
+## 4️⃣ `req.method`
+
+### HTTP Method
+
+Indicates the HTTP method used for the request.
+
+```js
+req.method;
+// 'GET' | 'POST' | 'PUT' | 'DELETE'
+```
+
+## 5️⃣ `req.url`
+
+### Raw URL (without base route)
+
+Returns the URL relative to the mounted route, including query parameters.
+
+```js
+req.url;
+// '/?trips=BOM-DEL'
+```
+
+## 6️⃣ `req.originalUrl`
+
+### Full Request URL
+
+Returns the complete request URL including base path and query parameters.
+
+```js
+req.originalUrl;
+// '/api/v1/flights?trips=BOM-DEL'
+```
+
+📌 Used for
+
+- Logging
+- Debugging
+
+## 7️⃣ `req.baseUrl`
+
+### Base Path Where Router Is Mounted
+
+Returns the matched URL path on which a router instance was mounted.
+
+```js
+req.baseUrl;
+// '/api/v1/flights'
+```
+
+## 8️⃣ `req.headers`
+
+### Request Headers
+
+Contains all incoming HTTP request headers.
+
+```js
+req.headers['user-agent'];
+// 'PostmanRuntime/7.51.0'
+```
+
+📌 Used for
+
+- Authorization
+- Content-Type
+- API keys
+
+## 9️⃣ `req.ip`
+
+### Client IP Address
+
+Returns the IP address of the request sender.
+
+```js
+req.ip;
+```
+
+📌 Used for
+
+- Security
+- Rate limiting
+- Logging
+
+## 🔟 `req.path`
+
+### URL Path Without Query Parameters
+
+Returns only the pathname part of the URL.
+
+```js
+req.path;
+// '/'
+```
+
+### 🏁 Summary
+
+```js
+| Property          | Purpose              |
+| ----------------- | -------------------- |
+| `req.query`       | Filters & pagination |
+| `req.params`      | Route identifiers    |
+| `req.body`        | Payload              |
+| `req.method`      | HTTP method          |
+| `req.url`         | Raw URL              |
+| `req.originalUrl` | Full URL             |
+| `req.baseUrl`     | Router base          |
+| `req.headers`     | Metadata             |
+| `req.ip`          | Client IP            |
+| `req.path`        | Clean path           |
+```
