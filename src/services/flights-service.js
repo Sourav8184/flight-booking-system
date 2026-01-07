@@ -1,14 +1,20 @@
 const { FlightsRepository } = require('../repositories');
 const AppError = require('../utils/errors/app-error');
 const { StatusCodes } = require('http-status-codes');
+const { validateFlightTimes } = require('../utils/helper/flight-time-validator');
 
 const flightsRepository = new FlightsRepository();
 
 async function createFlight(data) {
   try {
+    validateFlightTimes(data.departureTime, data.arrivalTime);
     const flight = await flightsRepository.create(data);
     return flight;
   } catch (error) {
+    if (error instanceof AppError) {
+      throw error;
+    }
+
     if (
       error.name == 'SequelizeUniqueConstraintError' ||
       error.name == 'SequelizeValidationError' ||
