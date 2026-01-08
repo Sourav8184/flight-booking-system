@@ -1393,3 +1393,129 @@ req.path;
 | `req.ip`          | Client IP            |
 | `req.path`        | Clean path           |
 ```
+
+### 📘 Flights API – Sorting (Quick Guide)
+
+🔁 High-Level Flow (Big Picture)
+
+```scss
+Client (URL with query params)
+        ↓
+Controller (getFlights)
+        ↓
+Service (getFlights)
+        ↓
+Filter Builder (buildFlightFilter)
+        ↓
+Repository (getAllFlights)
+        ↓
+Sequelize → Database
+```
+
+1️⃣ Client Request (Entry Point)
+
+```http
+GET /api/v1/flights
+?trips=BOM-DEL
+&price=1000-5000
+&travelers=150
+&date=2026-01-05
+&sort=totalSeats:asc,price:desc
+
+All filters arrive in:
+- req.query
+```
+
+2️⃣ Controller Layer
+
+What happens here:
+
+- Takes query params
+- Sends them to service
+- Handles HTTP response
+- Does NOT contain business logic
+
+📌 Controller responsibility:
+
+- HTTP in → HTTP out
+
+3️⃣ Service Layer
+
+What happens here:
+
+- Calls buildFlightFilter(query)
+- Receives a Sequelize-ready filter object
+- Passes it to repository
+
+📌 Service responsibility:
+
+- Business logic orchestration
+
+4️⃣ Filter Builder (buildFlightFilter)
+
+- This is the core logic.
+
+✅ Final customFilter Object
+
+```js
+{
+  departureAirportId: 'BOM',
+  arrivalAirportId: 'DEL',
+  price: { [Op.between]: [1000, 5000] },
+  totalSeats: { [Op.gte]: 150 },
+  departureTime: { [Op.between]: [...] },
+  order: [
+    ['totalSeats', 'ASC'],
+    ['price', 'DESC']
+  ]
+}
+
+```
+
+5️⃣ Repository Layer
+
+```js
+async getAllFlights(filter) {
+  const { order, ...rest } = filter;
+
+  const flights = await Flights.findAll({
+    where: rest,
+    order,
+  });
+
+  return flights;
+}
+
+Key concept: destructuring
+
+filter → everything
+order  → sorting
+rest   → WHERE conditions
+
+rest → goes to where
+order → goes to order
+```
+
+6️⃣ Sequelize Query (Conceptual SQL)
+
+```sql
+SELECT * FROM Flights
+WHERE departureAirportId = 'BOM'
+  AND arrivalAirportId = 'DEL'
+  AND price BETWEEN 1000 AND 5000
+  AND totalSeats >= 150
+  AND departureTime BETWEEN '2026-01-05' AND '2026-01-05 23:59:59'
+ORDER BY totalSeats ASC, price DESC;
+
+```
+
+```js
+| Layer          | Responsibility              |
+| -------------- | --------------------------- |
+| Controller     | HTTP handling               |
+| Service        | Orchestration               |
+| Filter Builder | Validation + query building |
+| Repository     | DB execution                |
+| Sequelize      | SQL generation              |
+
+```
