@@ -6,22 +6,26 @@ module.exports = (sequelize, DataTypes) => {
      * Helper method for defining associations.
      * This method is not a part of Sequelize lifecycle.
      * The `models/index` file will call this method automatically.
+     * Alias defined in model = alias required everywhere.
      */
     static associate(models) {
       // define association here
       this.belongsTo(models.Airplane, {
         foreignKey: 'airplaneId',
+        as: 'airplaneDetails',
         onDelete: 'CASCADE',
         onUpdate: 'CASCADE',
       });
       this.belongsTo(models.Airport, {
         foreignKey: 'departureAirportId',
+        as: 'departureAirport',
         targetKey: 'code',
         onDelete: 'CASCADE',
         onUpdate: 'CASCADE',
       });
       this.belongsTo(models.Airport, {
         foreignKey: 'arrivalAirportId',
+        as: 'arrivalAirport',
         targetKey: 'code',
         onDelete: 'CASCADE',
         onUpdate: 'CASCADE',

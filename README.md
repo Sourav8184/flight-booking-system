@@ -1519,3 +1519,83 @@ ORDER BY totalSeats ASC, price DESC;
 | Sequelize      | SQL generation              |
 
 ```
+
+### 🔍 Eager Loading
+
+```
+👉 Official Docs: https://sequelize.org/docs/v6/advanced-association-concepts/eager-loading/
+```
+
+✅ Why Use Eager Loading
+
+- Fetch related models in a single query (or optimized queries)
+- Improve performance by reducing database calls
+- Simplify data access when relationships matter
+
+## 🧠 What’s special about non-primary key relations?
+
+- By default, Sequelize assumes this:
+
+```js
+foreignKey  →  targetModel.primaryKey (id)
+```
+
+- But your case is:
+
+```js
+Flights.departureAirportId  →  Airports.code
+```
+
+- This breaks Sequelize’s default assumptions.
+
+### ✅ What you MUST define (3 layers)
+
+- 1️⃣ Database (MIGRATION) — REQUIRED
+
+```js
+You must explicitly define the FK constraint:
+
+await queryInterface.addConstraint('Flights', {
+  fields: ['departureAirportId'],
+  type: 'foreign key',
+  references: {
+    table: 'Airports',
+    field: 'code',
+  },
+  onDelete: 'CASCADE',
+  onUpdate: 'CASCADE',
+});
+
+This tells the database what the relationship is.
+```
+
+```js
+2️⃣ Sequelize Model — REQUIRED
+
+Flights.belongsTo(Airport, {
+foreignKey: 'departureAirportId',
+targetKey: 'code',
+as: 'departureAirport',
+});
+
+Without targetKey, Sequelize will silently try to join on id.
+
+```
+
+```js
+3️⃣ Reverse association — OPTIONAL but recommended
+Airport.hasMany(Flights, {
+  foreignKey: 'departureAirportId',
+  sourceKey: 'code',
+  as: 'departingFlights',
+});
+
+This allows:
+
+eager loading from Airport → Flights
+clearer model semantics
+```
+
+```js
+
+```

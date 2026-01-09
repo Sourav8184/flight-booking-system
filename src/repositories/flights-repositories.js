@@ -1,5 +1,6 @@
 const CrudRepository = require('./crud-repositories');
-const { Flights } = require('../models');
+const { Flights, Airplane, Airport, City } = require('../models');
+const { where } = require('sequelize');
 
 class FlightsRepository extends CrudRepository {
   constructor() {
@@ -24,6 +25,30 @@ class FlightsRepository extends CrudRepository {
     const flights = await Flights.findAll({
       where: rest,
       order,
+      include: [
+        {
+          model: Airplane,
+          as: 'airplaneDetails',
+          required: true,
+        },
+        {
+          model: Airport,
+          as: 'departureAirport',
+          required: true,
+          include: [
+            {
+              model: City,
+              as: 'cityDetails',
+              required: true,
+            },
+          ],
+        },
+        {
+          model: Airport,
+          as: 'arrivalAirport',
+          required: true,
+        },
+      ],
     });
     return flights;
   }
