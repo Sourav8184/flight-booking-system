@@ -77,10 +77,27 @@ async function updateFlight(id, data) {
   }
 }
 
+async function updateTotalSeats(data) {
+  try {
+    const response = await flightsRepository.updateRemainingSeats(
+      data.flightId,
+      data.seats,
+      data.dec,
+    );
+    return response;
+  } catch (error) {
+    if (error instanceof AppError) {
+      throw error;
+    }
+    throw new AppError('Cannot update the total seats of the flight', StatusCodes.BAD_REQUEST);
+  }
+}
+
 module.exports = {
   createFlight,
   getFlights,
   getFlight,
   deleteFlight,
   updateFlight,
+  updateTotalSeats,
 };

@@ -27,6 +27,21 @@ function validateCreateRequest(req, res, next) {
   next();
 }
 
+function validateUpdateSeatsRequest(req, res, next) {
+  ErrorResponse.message = 'Failed to update total seats';
+  ErrorResponse.error = new AppError(
+    ['Seats are required in the incoming request'],
+    StatusCodes.BAD_REQUEST,
+  );
+
+  if (!req.body.seats) {
+    return res.status(StatusCodes.BAD_REQUEST).json(ErrorResponse);
+  }
+
+  next();
+}
+
 module.exports = {
   validateCreateRequest,
+  validateUpdateSeatsRequest,
 };

@@ -1,6 +1,8 @@
 const CrudRepository = require('./crud-repositories');
 const { Flights, Airplane, Airport, City } = require('../models');
 const { where } = require('sequelize');
+const AppError = require('../utils/errors/app-error');
+const { StatusCodes } = require('http-status-codes');
 
 class FlightsRepository extends CrudRepository {
   constructor() {
@@ -51,6 +53,24 @@ class FlightsRepository extends CrudRepository {
       ],
     });
     return flights;
+  }
+
+  async updateRemainingSeats(flightId, seats, dec = true) {
+    const flight = await Flights.findByPk(flightId);
+
+    if (!flight) {
+      throw new AppError('Flight not found from the given id', StatusCodes.NOT_FOUND);
+    }
+
+    const shouldDecrement = dec === true || dec === 1 || dec === '1' || dec === 'true';
+
+    if (shouldDecrement) {
+      await flight.decrement('totalSeats', { by: seats });
+    } else {
+      await flight.increment('totalSeats', { by: seats });
+    }
+    await flight.reload();
+    return flight;
   }
 }
 
