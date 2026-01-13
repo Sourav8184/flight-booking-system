@@ -1596,6 +1596,62 @@ eager loading from Airport → Flights
 clearer model semantics
 ```
 
-```js
+### ✅ Real-life Example: Preventing Overbooking with `FOR UPDATE`
 
-```
+#### Scenario
+
+Assume a flight has **only 1 seat left** (`totalSeats = 1`).
+
+Two users try to book the same flight **at the exact same time**:
+
+- ✅ User A
+- ✅ User B
+
+---
+
+### ✅ What happens when User A calls `updateRemainingSeats()`
+
+1. **Transaction begins**
+   - Database starts a safe and isolated transaction.
+
+2. **Locks the flight row**
+   - The query runs like this internally:
+     ```sql
+     SELECT * FROM flights WHERE id = ? FOR UPDATE;
+     ```
+   - This locks the selected flight row so nobody else can update it.
+
+3. **Decreases seat count**
+   - Seat count changes:
+     ```
+     totalSeats = 1 → totalSeats = 0
+     ```
+
+4. **Commits transaction**
+   - Database permanently saves the changes.
+
+5. **Unlocks row**
+   - The lock is released after commit.
+
+✅ User A successfully books the last seat.
+
+---
+
+### ✅ What happens when User B calls `updateRemainingSeats()` at the same time
+
+1. User B also starts a transaction.
+
+2. User B tries to lock the same flight row:
+   ```sql
+   SELECT * FROM flights WHERE id = ? FOR UPDATE;
+   ```
+3. User B waits ⏳
+4. Because User A already has the lock
+5. User B cannot proceed until User A commits or rolls back
+6. After User A commits:
+7. The row becomes unlocked
+8. User B now reads the updated seats:
+9. totalSeats = 0
+10. Booking fails OR seats are not decremented because no seats are available.
+
+✅ Result: No overbooking happens
