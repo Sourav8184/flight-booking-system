@@ -3,26 +3,34 @@
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
   async up(queryInterface, Sequelize) {
-    await queryInterface.bulkInsert('Seats', [
-      { airplaneId: 1, row: 1, col: 'A', createdAt: new Date(), updatedAt: new Date() },
-      { airplaneId: 1, row: 1, col: 'B', createdAt: new Date(), updatedAt: new Date() },
-      { airplaneId: 1, row: 1, col: 'C', createdAt: new Date(), updatedAt: new Date() },
-      { airplaneId: 1, row: 1, col: 'D', createdAt: new Date(), updatedAt: new Date() },
-      { airplaneId: 1, row: 1, col: 'E', createdAt: new Date(), updatedAt: new Date() },
-      { airplaneId: 1, row: 1, col: 'F', createdAt: new Date(), updatedAt: new Date() },
+    const airplaneIds = [8, 9, 10, 11, 12];
+    const cols = ['A', 'B', 'C', 'D', 'E', 'F'];
+    const rows = [1, 2];
 
-      { airplaneId: 1, row: 2, col: 'A', createdAt: new Date(), updatedAt: new Date() },
-      { airplaneId: 1, row: 2, col: 'B', createdAt: new Date(), updatedAt: new Date() },
-      { airplaneId: 1, row: 2, col: 'C', createdAt: new Date(), updatedAt: new Date() },
-      { airplaneId: 1, row: 2, col: 'D', createdAt: new Date(), updatedAt: new Date() },
-      { airplaneId: 1, row: 2, col: 'E', createdAt: new Date(), updatedAt: new Date() },
-      { airplaneId: 1, row: 2, col: 'F', createdAt: new Date(), updatedAt: new Date() },
-    ]);
+    const seats = [];
+
+    for (const airplaneId of airplaneIds) {
+      for (const row of rows) {
+        for (const col of cols) {
+          seats.push({
+            airplaneId,
+            row,
+            col,
+            createdAt: new Date(),
+            updatedAt: new Date(),
+          });
+        }
+      }
+    }
+
+    await queryInterface.bulkInsert('Seats', seats);
   },
 
   async down(queryInterface, Sequelize) {
     await queryInterface.bulkDelete('Seats', {
-      airplaneId: { [Sequelize.Op.in]: [1] },
+      airplaneId: {
+        [Sequelize.Op.in]: [8, 9, 10, 11, 12],
+      },
     });
   },
 };
