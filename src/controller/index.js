@@ -4,4 +4,5 @@ module.exports = {
   CityController: require('./city-controller'),
   AirportController: require('./airport-controller'),
   FlightsController: require('./flights-controller'),
+  SeatController: require('./seat-controller'),
 };
