@@ -9,6 +9,9 @@ async function createAirport(data) {
     const airport = await airportRepository.create(data);
     return airport;
   } catch (error) {
+    if (error.name == 'SequelizeForeignKeyConstraintError') {
+      throw new AppError(error.message, StatusCodes.BAD_REQUEST);
+    }
     if (
       error.name == 'SequelizeUniqueConstraintError' ||
       error.name == 'SequelizeValidationError'
