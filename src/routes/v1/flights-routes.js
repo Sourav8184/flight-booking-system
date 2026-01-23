@@ -1,5 +1,5 @@
 const { FlightsController } = require('../../controller');
-const { FlightsMiddlewares } = require('../../middlewares');
+const { FlightsMiddlewares, VerifyServiceKey } = require('../../middlewares');
 const { verifyToken, authorizeRole } = require('../../middlewares/auth-middleware');
 
 const express = require('express');
@@ -27,6 +27,12 @@ router.patch(
   verifyToken,
   authorizeRole('admin'),
   FlightsMiddlewares.validateUpdateSeatsRequest,
+  FlightsController.updateTotalSeats,
+);
+
+router.patch(
+  '/:id/reserve-seats',
+  VerifyServiceKey.verifyServiceKey,
   FlightsController.updateTotalSeats,
 );
 

@@ -6,4 +6,5 @@ module.exports = {
   AirportMiddlewares: require('./airport-middleware'),
   FlightsMiddlewares: require('./flights-middleware'),
   SeatMiddlewares: require('./seat-middleware'),
+  VerifyServiceKey: require('./service-auth'),
 };
