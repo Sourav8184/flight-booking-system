@@ -1,6 +1,605 @@
-# 🚀 Backend Engineering Project
+# ✈️ Flight Booking System
 
-👉 While building this **backend project**, I am learning and understanding **core backend** engineering **concepts** through **hands-on implementation**.
+Complete flight, airplane, airport, city, and seat management microservice.
+
+**Port:** 3000 | **Database:** Shared MySQL (Flights DB) | **ORM:** Sequelize
+
+---
+
+## 📋 Table of Contents
+
+- [Service Overview](#service-overview)
+- [Features](#features)
+- [Technology Stack](#technology-stack)
+- [Installation & Setup](#installation--setup)
+- [Configuration](#configuration)
+- [API Endpoints](#api-endpoints)
+- [Usage Examples](#usage-examples)
+- [Database Schema](#database-schema)
+- [Flight Filtering](#flight-filtering)
+- [Seat Management](#seat-management)
+- [Integration Guide](#integration-guide)
+- [Testing](#testing)
+
+---
+
+## Service Overview
+
+**Flight Booking System** manages all flight-related data including flights, airplanes, airports, cities, and seats. It provides public endpoints for browsing flights and admin-protected endpoints for creating/updating flight resources.
+
+### Key Responsibilities
+
+✅ Airplane CRUD operations (admin only)  
+✅ City management (admin only)  
+✅ Airport management (admin only)  
+✅ Flight creation and management (admin only)  
+✅ Real-time seat availability tracking  
+✅ Flight search with dynamic filters  
+✅ Seat allocation and inventory management
+
+---
+
+## Features
+
+### 1. Airplane Management
+
+- Create, read, update, delete airplanes
+- Track model number and capacity
+- Soft deletion support
+
+### 2. City Management
+
+- Create, read, update, delete cities
+- City-airport associations
+- Geography-based flight organization
+
+### 3. Airport Management
+
+- Create, read, update, delete airports
+- Airport codes (JFK, LAX, etc.)
+- City associations
+- Address tracking
+
+### 4. Flight Management
+
+- Complete CRUD operations
+- Flight number uniqueness
+- Departure/arrival time management
+- Dynamic pricing
+- Real-time seat tracking
+- Flight filtering by departure, arrival, date
+
+### 5. Seat Management
+
+- Automatic seat creation for flights
+- Seat availability tracking
+- Seat booking/refunding
+- Seat numbering system
+
+### 6. Flight Search & Filtering
+
+- Search by departure airport code
+- Search by arrival airport code
+- Search by departure date
+- Combined filter support
+- Sorting by seat count, price, etc.
+
+---
+
+## Technology Stack
+
+- **Runtime:** Node.js v14+
+- **Framework:** Express.js v4.18.2
+- **Database:** MySQL 5.7+
+- **ORM:** Sequelize v6.35.0
+- **HTTP Client:** axios v1.6.0
+- **Logging:** Winston v3.11.0
+- **Code Formatter:** Prettier
+
+---
+
+## Installation & Setup
+
+### Prerequisites
+
+```bash
+# Verify Node.js (v14+)
+node --version
+
+# Verify npm (v6+)
+npm --version
+
+# Verify MySQL (5.7+)
+mysql --version
+```
+
+### Step 1: Install Dependencies
+
+```bash
+npm install
+```
+
+### Step 2: Configure Environment
+
+Create `.env` file:
+
+```bash
+PORT=3000
+NODE_ENV=development
+AUTH_SERVICE_URL=http://localhost:3002/api/v1
+```
+
+### Step 3: Database Setup
+
+```bash
+# Database already created
+# Run migrations
+npx sequelize-cli db:migrate
+
+# Seed sample data (optional)
+npx sequelize-cli db:seed:all
+```
+
+### Step 4: Start Service
+
+```bash
+# Development
+npm run dev
+
+# Production
+npm start
+```
+
+**Expected Output:**
+
+```
+Flight System is running on http://localhost:3000
+```
+
+---
+
+## Configuration
+
+### Environment Variables
+
+```bash
+# Server
+PORT=3000
+NODE_ENV=development
+
+# Auth Service
+AUTH_SERVICE_URL=http://localhost:3002/api/v1
+```
+
+### Database Configuration
+
+File: `src/config/config.json`
+
+```json
+{
+  "development": {
+    "username": "<your-db-username>",
+    "password": "<your-db-password>",
+    "database": "Flights",
+    "host": "localhost",
+    "dialect": "mysql"
+  }
+}
+```
+
+---
+
+## API Endpoints
+
+### Base URL
+
+```
+http://localhost:3000/api/v1
+```
+
+### Cities Endpoints
+
+| Method | Endpoint      | Auth     | Description      |
+| ------ | ------------- | -------- | ---------------- |
+| GET    | `/cities`     | ❌       | Get all cities   |
+| GET    | `/cities/:id` | ❌       | Get city details |
+| POST   | `/cities`     | ✅ admin | Create city      |
+| PATCH  | `/cities/:id` | ✅ admin | Update city      |
+| DELETE | `/cities/:id` | ✅ admin | Delete city      |
+
+### Airports Endpoints
+
+| Method | Endpoint        | Auth     | Description         |
+| ------ | --------------- | -------- | ------------------- |
+| GET    | `/airports`     | ❌       | Get all airports    |
+| GET    | `/airports/:id` | ❌       | Get airport details |
+| POST   | `/airports`     | ✅ admin | Create airport      |
+| PATCH  | `/airports/:id` | ✅ admin | Update airport      |
+| DELETE | `/airports/:id` | ✅ admin | Delete airport      |
+
+### Airplanes Endpoints
+
+| Method | Endpoint         | Auth     | Description          |
+| ------ | ---------------- | -------- | -------------------- |
+| GET    | `/airplanes`     | ❌       | Get all airplanes    |
+| GET    | `/airplanes/:id` | ❌       | Get airplane details |
+| POST   | `/airplanes`     | ✅ admin | Create airplane      |
+| PATCH  | `/airplanes/:id` | ✅ admin | Update airplane      |
+| DELETE | `/airplanes/:id` | ✅ admin | Delete airplane      |
+
+### Flights Endpoints
+
+| Method | Endpoint       | Auth     | Description                    |
+| ------ | -------------- | -------- | ------------------------------ |
+| GET    | `/flights`     | ❌       | Get all flights (with filters) |
+| GET    | `/flights/:id` | ❌       | Get flight details             |
+| POST   | `/flights`     | ✅ admin | Create flight                  |
+| PATCH  | `/flights/:id` | ✅ admin | Update flight                  |
+| DELETE | `/flights/:id` | ✅ admin | Delete flight                  |
+
+### Seats Endpoints
+
+| Method | Endpoint     | Auth     | Description         |
+| ------ | ------------ | -------- | ------------------- |
+| GET    | `/seats`     | ❌       | Get seats by flight |
+| GET    | `/seats/:id` | ❌       | Get seat details    |
+| POST   | `/seats`     | ✅ admin | Create seat         |
+| PATCH  | `/seats/:id` | ✅ admin | Update seat         |
+| DELETE | `/seats/:id` | ✅ admin | Delete seat         |
+
+---
+
+## Usage Examples
+
+### Get All Cities (Public)
+
+```bash
+curl http://localhost:3000/api/v1/cities
+```
+
+**Response:**
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "id": 1,
+      "name": "New York",
+      "createdAt": "2026-01-21T10:00:00.000Z"
+    }
+  ]
+}
+```
+
+### Create City (Admin Only)
+
+```bash
+curl -X POST http://localhost:3000/api/v1/cities \
+  -H "Authorization: Bearer $ADMIN_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Los Angeles"}'
+```
+
+### Search Flights with Filters
+
+```bash
+# By departure and arrival airport codes
+curl "http://localhost:3000/api/v1/flights?departure=JFK&arrival=LAX"
+
+# By departure date
+curl "http://localhost:3000/api/v1/flights?departureDate=2026-02-15"
+
+# Combined filters
+curl "http://localhost:3000/api/v1/flights?departure=JFK&arrival=LAX&departureDate=2026-02-15"
+```
+
+### Get Available Seats for Flight
+
+```bash
+curl "http://localhost:3000/api/v1/seats?flightId=1"
+```
+
+### Create Flight (Admin Only)
+
+```bash
+curl -X POST http://localhost:3000/api/v1/flights \
+  -H "Authorization: Bearer $ADMIN_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "flightNumber": "AA1001",
+    "airplaneId": 1,
+    "departureAirportId": 1,
+    "arrivalAirportId": 2,
+    "departureTime": "2026-02-15T10:00:00Z",
+    "arrivalTime": "2026-02-15T14:00:00Z",
+    "price": 299.99,
+    "totalSeats": 350
+  }'
+```
+
+---
+
+## Database Schema
+
+### Cities Table
+
+```sql
+CREATE TABLE Cities (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  name VARCHAR(100) UNIQUE NOT NULL,
+  createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+```
+
+### Airports Table
+
+```sql
+CREATE TABLE Airports (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  name VARCHAR(100) UNIQUE NOT NULL,
+  code VARCHAR(10) UNIQUE NOT NULL,
+  cityId INT,
+  address VARCHAR(255),
+  createdAt TIMESTAMP,
+  updatedAt TIMESTAMP,
+  FOREIGN KEY (cityId) REFERENCES Cities(id),
+  INDEX idx_code (code),
+  INDEX idx_cityId (cityId)
+);
+```
+
+### Airplanes Table
+
+```sql
+CREATE TABLE Airplanes (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  modelNumber VARCHAR(50) UNIQUE NOT NULL,
+  capacity INT NOT NULL,
+  createdAt TIMESTAMP,
+  updatedAt TIMESTAMP,
+  INDEX idx_modelNumber (modelNumber)
+);
+```
+
+### Flights Table
+
+```sql
+CREATE TABLE Flights (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  flightNumber VARCHAR(50) UNIQUE NOT NULL,
+  airplaneId INT NOT NULL,
+  departureAirportId INT NOT NULL,
+  arrivalAirportId INT NOT NULL,
+  departureTime DATETIME NOT NULL,
+  arrivalTime DATETIME NOT NULL,
+  price DECIMAL(10,2) NOT NULL,
+  totalSeats INT NOT NULL,
+  totalAvailableSeats INT NOT NULL,
+  createdAt TIMESTAMP,
+  updatedAt TIMESTAMP,
+  FOREIGN KEY (airplaneId) REFERENCES Airplanes(id),
+  FOREIGN KEY (departureAirportId) REFERENCES Airports(id),
+  FOREIGN KEY (arrivalAirportId) REFERENCES Airports(id),
+  INDEX idx_flightNumber (flightNumber),
+  INDEX idx_departureAirportId (departureAirportId),
+  INDEX idx_arrivalAirportId (arrivalAirportId)
+);
+```
+
+### Seats Table
+
+```sql
+CREATE TABLE Seats (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  flightId INT NOT NULL,
+  seatNumber VARCHAR(10),
+  isBooked BOOLEAN DEFAULT false,
+  createdAt TIMESTAMP,
+  updatedAt TIMESTAMP,
+  FOREIGN KEY (flightId) REFERENCES Flights(id) ON DELETE CASCADE,
+  UNIQUE KEY unique_flight_seat (flightId, seatNumber),
+  INDEX idx_flightId (flightId),
+  INDEX idx_isBooked (isBooked)
+);
+```
+
+---
+
+## Flight Filtering
+
+### Supported Filters
+
+- **departure:** Departure airport code (e.g., JFK)
+- **arrival:** Arrival airport code (e.g., LAX)
+- **departureDate:** Departure date (YYYY-MM-DD)
+
+### Filter Examples
+
+```bash
+# Single filter
+/api/v1/flights?departure=JFK
+
+# Multiple filters
+/api/v1/flights?departure=JFK&arrival=LAX&departureDate=2026-02-15
+
+# With sorting (optional)
+/api/v1/flights?departure=JFK&sort=price:asc
+```
+
+### Filter Logic
+
+Filters are combined with AND logic:
+
+```
+departure = JFK AND arrival = LAX AND date = 2026-02-15
+```
+
+---
+
+## Seat Management
+
+### Seat States
+
+- **Available (isBooked = false):** Can be booked
+- **Booked (isBooked = true):** Already reserved
+
+### Seat Operations
+
+```javascript
+// Get available seats
+GET /api/v1/seats?flightId=1&available=true
+
+// Get booked seats
+GET /api/v1/seats?flightId=1&booked=true
+
+// Update seat availability
+PATCH /api/v1/seats/:id
+{
+  "isBooked": false  // Refund the seat
+}
+```
+
+### Auto Seat Creation
+
+When a flight is created with `totalSeats = 350`, the system automatically creates 350 seat rows.
+
+---
+
+## Integration Guide
+
+### Auth Service Integration
+
+All admin endpoints call Auth Service to verify token:
+
+```javascript
+// src/middlewares/auth-middleware.js
+const verifyToken = async (req, res, next) => {
+  const token = req.headers.authorization?.split(' ')[1];
+  const response = await axios.post('http://localhost:3002/api/v1/auth/verify-token', { token });
+  req.user = response.data.data;
+  next();
+};
+```
+
+### Booking Service Integration
+
+Booking Service calls this service to:
+
+1. Get flight information
+2. Update seat availability
+
+```javascript
+// Get flight details
+GET http://localhost:3000/api/v1/flights/:flightId
+
+// Update seat availability
+PATCH http://localhost:3000/api/v1/flights/:flightId/seats
+{
+  "totalSeats": 2,
+  "action": "book"
+}
+```
+
+---
+
+## Testing
+
+### Health Check
+
+```bash
+curl http://localhost:3000/api/v1/info
+```
+
+### Test Admin Creation (Requires Auth Token)
+
+First, get admin token from Auth Service, then:
+
+```bash
+curl -X POST http://localhost:3000/api/v1/cities \
+  -H "Authorization: Bearer $ADMIN_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Test City"}'
+```
+
+### Test Public Read (No Auth)
+
+```bash
+curl http://localhost:3000/api/v1/cities
+curl http://localhost:3000/api/v1/flights
+curl http://localhost:3000/api/v1/airports
+```
+
+### Test Flight Search
+
+```bash
+curl "http://localhost:3000/api/v1/flights?departure=JFK&arrival=LAX"
+```
+
+---
+
+## Troubleshooting
+
+### Database Connection Error
+
+```bash
+# Verify MySQL is running
+mysql -u <your-username> -p -e "SELECT 1;"
+
+# Check config.json credentials
+cat src/config/config.json
+```
+
+### Auth Token Verification Fails
+
+```bash
+# Ensure Auth Service is running
+curl http://localhost:3002/health
+
+# Check AUTH_SERVICE_URL in .env
+grep AUTH_SERVICE_URL .env
+```
+
+### Seat Count Mismatch
+
+```bash
+# Verify total and available seats match
+SELECT flightId, totalSeats, SUM(IF(isBooked=0,1,0)) as available
+FROM Seats
+GROUP BY flightId;
+```
+
+---
+
+## Performance Optimization
+
+### Indexes
+
+All foreign key columns are indexed for fast lookups:
+
+- `departureAirportId`
+- `arrivalAirportId`
+- `airplaneId`
+- `cityId`
+
+### Eager Loading
+
+The flight retrieval uses eager loading to fetch related airports and airplanes in optimized queries.
+
+---
+
+## See Also
+
+- [Main Project README](../README.md)
+- [Auth Service](../auth-service/README.md)
+- [Booking Service](../flight-booking-service/README.md)
+
+---
+
+**Last Updated:** January 21, 2026  
+**Version:** 1.0.0  
+**Status:** Production Ready ✅
 
 ---
 
@@ -401,9 +1000,9 @@ Create a `.env` file at the project root:
 DB_PORT=3306
 DB_HOST=localhost
 DB_PORT=3306
-DB_NAME=my_database
-DB_USER=root
-DB_PASSWORD=password
+DB_NAME=Flights
+DB_USER=<your-db-username>
+DB_PASSWORD=<your-db-password>
 DB_DIALECT=mysql
 ```
 
