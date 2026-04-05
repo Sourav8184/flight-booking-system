@@ -1,21 +1,21 @@
 const { StatusCodes } = require('http-status-codes');
 const { CityService } = require('../services');
-const { SuccessResponse, ErrorResponse } = require('../utils/common');
+const { SuccessResponse } = require('../utils/common');
 
 /**
  * POST : /cities
  * req.body : { name: abc }
  */
-const createCity = async (req, res) => {
+const createCity = async (req, res, next) => {
   try {
     const city = await CityService.createCity({
       name: req.body.name,
     });
-    SuccessResponse.data = city;
-    return res.status(StatusCodes.CREATED).json(SuccessResponse);
+    return res
+      .status(StatusCodes.CREATED)
+      .json(new SuccessResponse(city, 'City created successfully', StatusCodes.CREATED));
   } catch (error) {
-    ErrorResponse.error = error;
-    return res.status(error.statusCode).json(ErrorResponse);
+    next(error);
   }
 };
 
@@ -23,14 +23,14 @@ const createCity = async (req, res) => {
  * GET : /cities
  * req.body : {}
  */
-const getCities = async (req, res) => {
+const getCities = async (req, res, next) => {
   try {
     const city = await CityService.getAllCities();
-    SuccessResponse.data = city;
-    return res.status(StatusCodes.OK).json(SuccessResponse);
+    return res
+      .status(StatusCodes.OK)
+      .json(new SuccessResponse(city, 'Cities retrieved successfully', StatusCodes.OK));
   } catch (error) {
-    ErrorResponse.error = error;
-    return res.status(error.statusCode).json(ErrorResponse);
+    next(error);
   }
 };
 
@@ -38,14 +38,14 @@ const getCities = async (req, res) => {
  * GET : /cities
  * req.body : {}
  */
-const getCity = async (req, res) => {
+const getCity = async (req, res, next) => {
   try {
     const city = await CityService.getCity(req.params.id);
-    SuccessResponse.data = city;
-    return res.status(StatusCodes.OK).json(SuccessResponse);
+    return res
+      .status(StatusCodes.OK)
+      .json(new SuccessResponse(city, 'City retrieved successfully', StatusCodes.OK));
   } catch (error) {
-    ErrorResponse.error = error;
-    return res.status(error.statusCode).json(ErrorResponse);
+    next(error);
   }
 };
 
@@ -53,25 +53,25 @@ const getCity = async (req, res) => {
  * DELETE : /cities/:id
  * req.body : {}
  */
-const deleteCity = async (req, res) => {
+const deleteCity = async (req, res, next) => {
   try {
     const city = await CityService.deleteCity(req.params.id);
-    SuccessResponse.data = city;
-    return res.status(StatusCodes.OK).json(SuccessResponse);
+    return res
+      .status(StatusCodes.OK)
+      .json(new SuccessResponse(city, 'City deleted successfully', StatusCodes.OK));
   } catch (error) {
-    ErrorResponse.error = error;
-    return res.status(error.statusCode).json(ErrorResponse);
+    next(error);
   }
 };
 
-const updateCity = async (req, res) => {
+const updateCity = async (req, res, next) => {
   try {
     const city = await CityService.updateCity(req.params.id, req.body);
-    SuccessResponse.data = city;
-    return res.status(StatusCodes.OK).json(SuccessResponse);
+    return res
+      .status(StatusCodes.OK)
+      .json(new SuccessResponse(city, 'City updated successfully', StatusCodes.OK));
   } catch (error) {
-    ErrorResponse.error = error;
-    return res.status(error.statusCode).json(ErrorResponse);
+    next(error);
   }
 };
 

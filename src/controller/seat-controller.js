@@ -1,12 +1,12 @@
 const { StatusCodes } = require('http-status-codes');
 const { SeatService } = require('../services');
-const { SuccessResponse, ErrorResponse } = require('../utils/common');
+const { SuccessResponse } = require('../utils/common');
 
 /**
  * POST : /seats
  * req.body : { row, col, airplaneId, type }
  */
-const createSeat = async (req, res) => {
+const createSeat = async (req, res, next) => {
   try {
     const seat = await SeatService.createSeat({
       row: req.body.row,
@@ -14,11 +14,11 @@ const createSeat = async (req, res) => {
       airplaneId: req.body.airplaneId,
       type: req.body.type,
     });
-    SuccessResponse.data = seat;
-    return res.status(StatusCodes.CREATED).json(SuccessResponse);
+    return res
+      .status(StatusCodes.CREATED)
+      .json(new SuccessResponse(seat, 'Seat created successfully', StatusCodes.CREATED));
   } catch (error) {
-    ErrorResponse.error = error;
-    return res.status(error.statusCode).json(ErrorResponse);
+    next(error);
   }
 };
 
@@ -26,14 +26,14 @@ const createSeat = async (req, res) => {
  * GET : /seats
  * req.body : {}
  */
-const getSeats = async (req, res) => {
+const getSeats = async (req, res, next) => {
   try {
     const seat = await SeatService.getAllSeats();
-    SuccessResponse.data = seat;
-    return res.status(StatusCodes.OK).json(SuccessResponse);
+    return res
+      .status(StatusCodes.OK)
+      .json(new SuccessResponse(seat, 'Seats retrieved successfully', StatusCodes.OK));
   } catch (error) {
-    ErrorResponse.error = error;
-    return res.status(error.statusCode).json(ErrorResponse);
+    next(error);
   }
 };
 
@@ -41,14 +41,14 @@ const getSeats = async (req, res) => {
  * GET : /seats/:id
  * req.body : {}
  */
-const getSeat = async (req, res) => {
+const getSeat = async (req, res, next) => {
   try {
     const seat = await SeatService.getSeat(req.params.id);
-    SuccessResponse.data = seat;
-    return res.status(StatusCodes.OK).json(SuccessResponse);
+    return res
+      .status(StatusCodes.OK)
+      .json(new SuccessResponse(seat, 'Seat retrieved successfully', StatusCodes.OK));
   } catch (error) {
-    ErrorResponse.error = error;
-    return res.status(error.statusCode).json(ErrorResponse);
+    next(error);
   }
 };
 
@@ -56,14 +56,14 @@ const getSeat = async (req, res) => {
  * DELETE : /seats/:id
  * req.body : {}
  */
-const deleteSeat = async (req, res) => {
+const deleteSeat = async (req, res, next) => {
   try {
     const seat = await SeatService.deleteSeat(req.params.id);
-    SuccessResponse.data = seat;
-    return res.status(StatusCodes.OK).json(SuccessResponse);
+    return res
+      .status(StatusCodes.OK)
+      .json(new SuccessResponse(seat, 'Seat deleted successfully', StatusCodes.OK));
   } catch (error) {
-    ErrorResponse.error = error;
-    return res.status(error.statusCode).json(ErrorResponse);
+    next(error);
   }
 };
 
@@ -71,14 +71,14 @@ const deleteSeat = async (req, res) => {
  * PATCH : /seats/:id
  * req.body : { row, col, airplaneId, type }
  */
-const updateSeat = async (req, res) => {
+const updateSeat = async (req, res, next) => {
   try {
     const seat = await SeatService.updateSeat(req.params.id, req.body);
-    SuccessResponse.data = seat;
-    return res.status(StatusCodes.OK).json(SuccessResponse);
+    return res
+      .status(StatusCodes.OK)
+      .json(new SuccessResponse(seat, 'Seat updated successfully', StatusCodes.OK));
   } catch (error) {
-    ErrorResponse.error = error;
-    return res.status(error.statusCode).json(ErrorResponse);
+    next(error);
   }
 };
 
